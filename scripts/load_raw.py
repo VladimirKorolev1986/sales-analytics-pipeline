@@ -57,6 +57,6 @@ if __name__ == "__main__":
 	db_port = os.getenv('SALES_DB_PORT')
 	db_host = os.getenv('SALES_DB_HOST')
 
-	DATABASE_URL=f"postgresql://{db_user}:{db_password}@{db_host}:{db_port}/{db_name}"
+	DATABASE_URL=f"postgresql+psycopg2://{db_user}:{db_password}@{db_host}:{db_port}/{db_name}"
 	engine = create_engine(DATABASE_URL)
 	load_csv_to_postgres(engine)
