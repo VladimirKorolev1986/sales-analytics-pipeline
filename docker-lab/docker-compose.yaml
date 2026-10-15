@@ -1,0 +1,33 @@
+services:
+  sales-db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: sales_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "admin", "-d", "sales_db" ]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+  app:
+    build: ../
+    container_name: loader
+    env_file:
+      - ../.env
+    environment:
+      - SALES_DB_HOST=sales-db
+      - SALES_DB_PORT=5432
+    volumes:
+      - ../data/raw:/app/data/raw
+    depends_on:
+      sales-db:
+        condition: service_healthy
+volumes:
+  pgdata:
+  
